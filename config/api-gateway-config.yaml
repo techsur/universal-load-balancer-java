@@ -1,0 +1,38 @@
+listen:
+  host: 0.0.0.0
+  port: 8080
+
+strategy: round-robin
+log-level: INFO
+connect-timeout: 2s
+request-timeout: 30s
+shutdown-grace-period: 10s
+preserve-host-header: false
+
+health-check:
+  path: /actuator/health
+  interval: 5s
+  timeout: 1s
+  expected-status-codes: [200]
+
+routes:
+  - name: api-gateway
+    hosts: [api.example.com]
+    path-prefixes: [/]
+    preserve-host-header: true
+    backends:
+      - name: gateway-a
+        base-url: http://10.0.1.21:8080
+      - name: gateway-b
+        base-url: http://10.0.1.22:8080
+
+  - name: admin-gateway
+    hosts: [admin.example.com]
+    path-prefixes: [/]
+    preserve-host-header: true
+    strategy: least-connections
+    backends:
+      - name: admin-gateway-a
+        base-url: http://10.0.2.21:8080
+      - name: admin-gateway-b
+        base-url: http://10.0.2.22:8080

@@ -1,0 +1,13 @@
+io\omnibalancer\config\ConfigLoaderTest.class
+io\omnibalancer\integration\GatewayRoutingIntegrationTest$ThrowingBooleanSupplier.class
+io\omnibalancer\integration\GatewayRoutingIntegrationTest$RawHttpResponse.class
+io\omnibalancer\balancing\RoundRobinStrategyTest.class
+io\omnibalancer\balancing\LeastConnectionsStrategyTest.class
+io\omnibalancer\integration\OmniBalancerIntegrationTest$DummyBackend.class
+io\omnibalancer\integration\GatewayRoutingIntegrationTest.class
+io\omnibalancer\integration\GatewayRoutingIntegrationTest$DummyGateway.class
+io\omnibalancer\proxy\ForwardedHeaderUtilTest.class
+io\omnibalancer\health\HealthCheckerTest.class
+io\omnibalancer\integration\OmniBalancerIntegrationTest$ThrowingBooleanSupplier.class
+io\omnibalancer\integration\OmniBalancerIntegrationTest.class
+io\omnibalancer\routing\RoutingTableTest.class

@@ -1,0 +1,26 @@
+listen:
+  host: 0.0.0.0
+  port: 8080
+
+strategy: round-robin
+log-level: INFO
+connect-timeout: 2s
+request-timeout: 30s
+shutdown-grace-period: 10s
+preserve-host-header: false
+
+health-check:
+  path: /health
+  interval: 5s
+  timeout: 1s
+  expected-status-codes: [200, 204]
+
+# Simple default pool mode:
+backends:
+  - name: demo-a
+    base-url: http://127.0.0.1:9001
+  - name: demo-b
+    base-url: http://127.0.0.1:9002
+
+# Route-based mode is also supported. See config/api-gateway-config.yaml for a
+# Client -> OmniBalancer -> API Gateway -> Services example.
